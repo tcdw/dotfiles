@@ -1,3 +1,11 @@
+# ~/.profile is read by POSIX login shells (sh/bash) only; zsh never reads it,
+# and terminals often start zsh as a non-login shell, so its PATH additions
+# (~/bin, ~/.local/bin, ~/.lody/bin) would otherwise be missing here.
+# ~/.profile's PATH blocks are idempotent, so re-sourcing cannot duplicate entries.
+if [ -r "$HOME/.profile" ]; then
+  . "$HOME/.profile"
+fi
+
 if command -v starship >/dev/null 2>&1; then
   eval "$(starship init zsh)"
 fi
