@@ -3,8 +3,7 @@ export EDITOR=nano
 export REACT_EDITOR=idea
 
 _os="$(uname -s)"
-
-{{ if eq .chezmoi.hostname "tcdw-main" -}}
+{{ if eq .chezmoi.hostname "tcdw-main" }}
 # Clash proxy: only on the machine that runs it.
 export https_proxy="http://127.0.0.1:6152"
 export http_proxy="http://127.0.0.1:6152"
@@ -12,8 +11,7 @@ export all_proxy="socks5://127.0.0.1:6153"
 export NO_PROXY=localhost,127.0.0.1
 export ELECTRON_GET_USE_PROXY=true
 export GLOBAL_AGENT_HTTPS_PROXY="http://127.0.0.1:6152"
-{{- end }}
-
+{{ end }}
 path_prepend() {
   case ":$PATH:" in
     *":$1:"*) ;;
