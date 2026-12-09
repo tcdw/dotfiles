@@ -2,21 +2,26 @@ export LANG=zh_CN.UTF-8
 export EDITOR=nano
 export REACT_EDITOR=idea
 
-# Local proxy (Clash): macOS 6152/6153, Linux 7890
+# Local proxy (Clash): macOS 6152/6153, Linux 7890. Only exported when it is
+# actually listening, so a host without Clash never gets a dead proxy.
 _os="$(uname -s)"
-_proxy_http=http://127.0.0.1:6152
-_proxy_socks=socks5://127.0.0.1:6153
+_proxy_port=6152
+_proxy_socks_port=6153
 if [ "$_os" = "Linux" ]; then
-  _proxy_http=http://localhost:7890
-  _proxy_socks=socks5://localhost:7890
+  _proxy_port=7890
+  _proxy_socks_port=7890
 fi
-export https_proxy="$_proxy_http"
-export http_proxy="$_proxy_http"
-export all_proxy="$_proxy_socks"
-export NO_PROXY=localhost,127.0.0.1
-export ELECTRON_GET_USE_PROXY=true
-export GLOBAL_AGENT_HTTPS_PROXY="$_proxy_http"
-unset _proxy_http _proxy_socks
+if [ -n "${ZSH_VERSION:-}" ] && zmodload -F zsh/net/tcp b:ztcp 2>/dev/null \
+  && ztcp 127.0.0.1 "$_proxy_port" 2>/dev/null; then
+  ztcp -c 2>/dev/null
+  export https_proxy="http://127.0.0.1:$_proxy_port"
+  export http_proxy="http://127.0.0.1:$_proxy_port"
+  export all_proxy="socks5://127.0.0.1:$_proxy_socks_port"
+  export NO_PROXY=localhost,127.0.0.1
+  export ELECTRON_GET_USE_PROXY=true
+  export GLOBAL_AGENT_HTTPS_PROXY="http://127.0.0.1:$_proxy_port"
+fi
+unset _proxy_port _proxy_socks_port
 
 path_prepend() {
   case ":$PATH:" in
