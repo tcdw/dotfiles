@@ -6,3 +6,9 @@
 AppData
 AppData/**
 {{- end }}
+
+# Machine-local only: never managed by chezmoi, never committed.
+.seedmux
+.seedmux/**
+.zshrc.local
+.zprofile.local

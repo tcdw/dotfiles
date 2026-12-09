@@ -7,6 +7,23 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "context_servers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp",
+    },
+    "chrome-devtools": {
+      "command": "bunx",
+      "args": [
+        "chrome-devtools-mcp@latest",
+        "--channel",
+        "dev",
+      ],
+      "env": {
+        "CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS": "1",
+        "DO_NOT_TRACK": "1",
+      },
+    },
+  },
   "lsp": {
     "vtsls": {
       "settings": {

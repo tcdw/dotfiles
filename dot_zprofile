@@ -7,3 +7,9 @@ done
 unset _brew
 
 [ -f "$HOME/.zprofile.local" ] && source "$HOME/.zprofile.local"
+
+
+
+# /etc/zprofile (path_helper) and brew shellenv above push system and Homebrew
+# dirs ahead of proto; re-read .shellenv so proto's shims come first again.
+[ -f "$HOME/.shellenv" ] && source "$HOME/.shellenv"
